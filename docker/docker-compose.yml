@@ -1,0 +1,44 @@
+services:
+  # ChromaDB vector database
+  chroma:
+    image: chromadb/chroma:1.1.0
+    container_name: delphi-chromadb
+    ports:
+      - "8000:8000"
+    environment:
+      - CHROMA_HOST=0.0.0.0
+      - CHROMA_PORT=8000
+    volumes:
+      - chroma-data:/data
+    networks:
+      - delphi-network
+
+  # Delphi MCP Document Management System
+  delphi-mcp:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: delphi-mcp
+    depends_on:
+      - chroma
+    environment:
+      - CHROMA_CLIENT_HOST=chroma
+      - CHROMA_CLIENT_PORT=8000
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - PYTHONPATH=/app
+    volumes:
+      - /home/mike/Projects/mike-heckman/DelphiEditor:/data
+    stdin_open: true
+    tty: true
+    networks:
+      - delphi-network
+    # Note: MCP communicates via stdin/stdout, not HTTP ports
+    # The container will wait for MCP JSON-RPC requests
+
+volumes:
+  chroma-data:
+    driver: local
+
+networks:
+  delphi-network:
+    driver: bridge

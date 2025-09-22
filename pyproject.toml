@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "delphieditor"
+version = "0.1.0"
+description = "MCP Document Management System with LLM Embedding Consistency"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "chromadb>=1.0.21",
+    "langchain>=0.3.27",
+    "langchain-community>=0.3.29",
+    "python-dotenv>=1.1.1",
+    "mcp>=1.14.1",
+    "google-genai>=1.38.0",
+    "google-generativeai>=0.8.5",
+    "pytest>=8.4.2",
+    "generativeai>=0.0.1",
+]
+keywords = ["mcp", "document-management", "embeddings", "llm", "chromadb"]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/delphieditor"
+Repository = "https://github.com/yourusername/delphieditor"
+Issues = "https://github.com/yourusername/delphieditor/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["delphi"]
